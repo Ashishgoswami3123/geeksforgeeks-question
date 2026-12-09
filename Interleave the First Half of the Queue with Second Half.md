@@ -21,9 +21,105 @@ The problem can be found at the following link: [Question Link](https://www.geek
 - **Expected Time Complexity:** O(n)
 - **Expected Auxiliary Space Complexity:** O(n)
 
-### Accepted Solutions (1)
+### Accepted Solutions (3)
 
 #### Solution 1 (Java)
+
+- **Submitted:** 2026-12-09 20:37:27
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public void rearrangeQueue(Queue<Integer> q) {
+        Queue<Integer> q2 = new LinkedList<>();
+        int n = q.size();
+        for(int i=0;i<n/2;i++){
+            q2.add(q.remove());
+        }
+        while(q2.size()>0){
+            q.add(q2.remove());
+            q.add(q.remove());
+        }
+        
+        /// using stack to solve this question
+        
+        
+        // Stack<Integer> st = new Stack<>();
+        // int n = q.size();
+        // for(int i =0;i<n/2;i++){
+        //     st.push(q.remove());
+        // }
+        // while(st.size()>0){
+        //     q.add(st.pop());
+        // }
+        // for(int i =0;i<n/2;i++){
+        //     st.push(q.remove());
+        // }
+        // while(st.size()>0){
+        //     q.add(st.pop());
+        //     q.add(q.remove());
+        // }
+        // while(q.size()>0){
+        //     st.push(q.remove());
+        // }
+        // while(st.size()>0){
+        //     q.add(st.pop());
+        // }
+           
+    }
+}
+```
+
+#### Solution 2 (Java)
+
+- **Submitted:** 2026-12-09 20:36:56
+- **Status:** Correct
+- **Marks:** 0
+
+```java
+class Solution {
+    public void rearrangeQueue(Queue<Integer> q) {
+        // Queue<Integer> q2 = new LinkedList<>();
+        // int n = q.size();
+        // for(int i=0;i<n/2;i++){
+        //     q2.add(q.remove());
+        // }
+        // while(q2.size()>0){
+        //     q.add(q2.remove());
+        //     q.add(q.remove());
+        // }
+        
+        /// using stack to solve this question
+        
+        
+        Stack<Integer> st = new Stack<>();
+        int n = q.size();
+        for(int i =0;i<n/2;i++){
+            st.push(q.remove());
+        }
+        while(st.size()>0){
+            q.add(st.pop());
+        }
+        for(int i =0;i<n/2;i++){
+            st.push(q.remove());
+        }
+        while(st.size()>0){
+            q.add(st.pop());
+            q.add(q.remove());
+        }
+        while(q.size()>0){
+            st.push(q.remove());
+        }
+        while(st.size()>0){
+            q.add(st.pop());
+        }
+           
+    }
+}
+```
+
+#### Solution 3 (Java)
 
 - **Submitted:** 2026-12-09 20:22:19
 - **Status:** Correct
@@ -46,4 +142,4 @@ class Solution {
 }
 ```
 
-*Generated on: 12/9/2026, 8:22:50 PM*
+*Generated on: 12/9/2026, 8:37:55 PM*
